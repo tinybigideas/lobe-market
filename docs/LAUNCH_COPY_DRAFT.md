@@ -2,7 +2,7 @@
 
 > **STATUS: DRAFT — AWAITING CRAIG APPROVAL.** No post has been published, and `https://github.com/tinybigideas/lobe-market` is not public yet. Do not post anywhere until Craig approves both the public push and each exact post text.
 >
-> **Source attribution (D489):** Refreshed from RAS's W2.1 launch copy drafts in `/workspace/team/overnight/2026-12-26/ras_sprint_10h.md` (originally drafted against commit `a55335a` with 2 domains). Updated here to reflect `feat/public-release-v0.2` (3 deterministic domains, `init-domain` CLI, zero-CDN `benchmark_explorer.html`, `scripts/release_check.py`, `CHANGELOG.md`, and `SKILL.md`). All figures below come from local box runs in `benchmarks/latest_results.json` (not independent third-party benchmarks).
+> **Source attribution (D489):** Refreshed from RAS's W2.1 launch copy drafts (originally drafted against commit `a55335a` with 2 domains). Updated here to reflect `feat/public-release-v0.2` (3 deterministic domains, `init-domain` CLI, zero-CDN `benchmark_explorer.html`, `scripts/release_check.py`, `CHANGELOG.md`, and `SKILL.md`). All figures below come from local box runs in `benchmarks/latest_results.json` (not independent third-party benchmarks).
 
 ---
 

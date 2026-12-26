@@ -34,7 +34,7 @@ It checks, and exits non-zero if any fail:
 ## 3. Refreshed Launch Copy Pack (DRAFT)
 
 - **Refreshed copy pack:** `docs/LAUNCH_COPY_DRAFT.md` (Show HN, r/LocalLLaMA, r/Python, LinkedIn, 4-post X thread — updated for all 3 domains, `init-domain`, `benchmark_explorer.html`, `release_check.py`, `CHANGELOG.md`, and `SKILL.md`, badged `DRAFT — AWAITING CRAIG APPROVAL`).
-- **Source attribution (D489):** Refreshed from RAS's original W2.1 drafts in `/workspace/team/overnight/2026-12-26/ras_sprint_10h.md` (written against commit `a55335a` with 2 domains).
+- **Source attribution (D489):** Refreshed from RAS's original W2.1 drafts (written against commit `a55335a` with 2 domains).
 - `https://github.com/tinybigideas/lobe-market` returned HTTP 404 on 25 Dec 2026, so the repo is not public yet; do not post before that URL returns 200 and Craig approves.
 
 ## 4. Gates before launch (all need Craig)

@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import tempfile
 import unittest
 from pathlib import Path
 
+from lobe_market.backends import MockBackend
+from lobe_market.market import LobeMarketRunner
 from lobe_market.meta_lobe import analyze_run, propose_policy_patch, validate_meta_patch
 from lobe_market.policy import Policy, PolicyValidationError
 
@@ -82,16 +85,23 @@ class MetaValidatorTests(unittest.TestCase):
 
 
 class MetaProposalTests(unittest.TestCase):
-    def test_proposal_from_live_ledger_if_present(self) -> None:
-        run = Path("/workspace/cto/eval/lobe-market-run-20261223/run-ollama")
-        if not (run / "ledger.jsonl").exists():
-            self.skipTest("live run artifacts not present")
-        policy = Policy.load(Path("/workspace/cto/eval/lobe-market-run-20261223/policy-ollama-coder.json"))
-        analysis = analyze_run(run, policy)
-        patch = propose_policy_patch(analysis, policy)
-        _, updated = validate_meta_patch(policy, patch)
+    def test_proposal_from_mock_run_ledger(self) -> None:
+        policy = Policy.load(REPO_ROOT / "policy.json")
+        with tempfile.TemporaryDirectory(prefix="lobe-market-meta-test-") as tmp:
+            run = Path(tmp) / "run"
+            runner = LobeMarketRunner(
+                source_repo=REPO_ROOT / "sandbox-fixture",
+                policy=policy,
+                backend=MockBackend(),
+                run_dir=run,
+            )
+            runner.run(epochs=2, rounds_per_epoch=3)
+            self.assertTrue((run / "ledger.jsonl").exists())
+            analysis = analyze_run(run, policy)
+            patch = propose_policy_patch(analysis, policy)
+            _, updated = validate_meta_patch(policy, patch)
         self.assertEqual(updated.version, policy.version + 1)
-        self.assertEqual(analysis.summary()["patch_calls"], 8)
+        self.assertGreater(analysis.summary()["patch_calls"], 0)
 
 
 if __name__ == "__main__":
