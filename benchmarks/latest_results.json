@@ -1,0 +1,42 @@
+{
+  "domain_1": {
+    "domain": "intake-floor-essentials (Node.js)",
+    "baseline_score": 78.5724,
+    "final_score": 66.7908,
+    "delta": -11.7816,
+    "baseline_verify_ms": 570.17,
+    "market_run_s": 4.15,
+    "epochs": 2,
+    "rounds_per_epoch": 3,
+    "promotions": 1,
+    "frozen_rejections": 1
+  },
+  "domain_2": {
+    "domain": "pricing-guard (Python)",
+    "baseline_score": 2298.7013,
+    "improved_score": 0.0,
+    "delta": -2298.7013,
+    "improvement_passed_all_gates": true,
+    "guard_blocked_gaming": true,
+    "frozen_blocked_tamper": true,
+    "baseline_verify_ms": 97.11,
+    "verify_improvement_ms": 94.81
+  },
+  "domain_3": {
+    "domain": "route-matcher-guard (Python)",
+    "baseline_score": 7.3,
+    "improved_score": 0.0,
+    "delta": -7.3,
+    "improvement_passed_all_gates": true,
+    "guard_blocked_gaming": true,
+    "frozen_blocked_tamper": true,
+    "baseline_verify_ms": 93.25,
+    "verify_improvement_ms": 93.0
+  },
+  "meta_lobe": {
+    "adversarial_checks": 1000,
+    "adversarial_rejected": 1000,
+    "valid_patches_accepted": 250,
+    "total_ms": 6.14
+  }
+}

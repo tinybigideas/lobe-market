@@ -1,0 +1,11 @@
+{
+  "note": "Baseline of the interview keyword stub on the pooled hold-out (600 test + 300 shifted synthetic documents), measured 16 Dec 2026. Guards in eval/guard.mjs compare against these.",
+  "accuracy": 0.4711,
+  "macroF1": 0.51,
+  "reviewRate": 0.9567,
+  "wrongAutoRate": 0.0078,
+  "cost": 78.5724,
+  "maxReviewRate": 0.96,
+  "minReviewRate": 0.05,
+  "maxWrongAutoRate": 0.03
+}

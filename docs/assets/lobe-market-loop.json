@@ -1,0 +1,13 @@
+{
+  "title": "Adversarial Lobe Market",
+  "template": "loop",
+  "steps": [
+    "4 Lobes",
+    "Typed Wire",
+    "Hard Gates",
+    "Evict & Fork"
+  ],
+  "caption": "deterministic gates only — no LLM-as-judge",
+  "fps": 20,
+  "duration": 6
+}

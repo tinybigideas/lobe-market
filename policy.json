@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "routing_order": [
+    "scout",
+    "surgeon",
+    "deep_thinker",
+    "falsifier"
+  ],
+  "plateau_rounds_before_escalate": 2,
+  "per_lobe_timeout_s": {
+    "scout": 600,
+    "surgeon": 600,
+    "falsifier": 300,
+    "deep_thinker": 900
+  },
+  "temp_bands": {
+    "scout": [
+      0.85,
+      1.25
+    ],
+    "surgeon": [
+      0.25,
+      0.55
+    ],
+    "falsifier": [
+      0.2,
+      0.6
+    ],
+    "deep_thinker": [
+      0.3,
+      0.7
+    ]
+  },
+  "eviction_window_rounds": 5,
+  "repair_trigger_max_failed_tests": 3,
+  "min_keep_improvement_pct": 0,
+  "memory_watchdog_min_free_mb": 3072,
+  "lobes": {
+    "scout": {
+      "lobe_id": "scout",
+      "role": "scout",
+      "model": "muse-glimmer-1.5-30b-ud-q4",
+      "temperature": 1.05,
+      "timeout_s": 600,
+      "prompt_variant": "explore_structural",
+      "mode": "explore",
+      "probation_epochs": 0,
+      "parent_lobe_id": null
+    },
+    "surgeon": {
+      "lobe_id": "surgeon",
+      "role": "surgeon",
+      "model": "muse-glimmer-1.5-30b-ud-q4",
+      "temperature": 0.4,
+      "timeout_s": 600,
+      "prompt_variant": "repair_trace",
+      "mode": "repair",
+      "probation_epochs": 0,
+      "parent_lobe_id": null
+    },
+    "falsifier": {
+      "lobe_id": "falsifier",
+      "role": "falsifier",
+      "model": "qwen3-coder:30b-a3b",
+      "temperature": 0.35,
+      "timeout_s": 300,
+      "prompt_variant": "edge_case_breaker",
+      "mode": "falsify",
+      "probation_epochs": 0,
+      "parent_lobe_id": null
+    },
+    "deep_thinker": {
+      "lobe_id": "deep_thinker",
+      "role": "deep_thinker",
+      "model": "qwen3.8-27b-thinking",
+      "temperature": 0.45,
+      "timeout_s": 900,
+      "prompt_variant": "deep_refine",
+      "mode": "refine",
+      "probation_epochs": 0,
+      "parent_lobe_id": null
+    }
+  }
+}

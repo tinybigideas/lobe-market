@@ -1,0 +1,14 @@
+{
+  "title": "Adversarial Lobe Market",
+  "template": "loop",
+  "steps": [
+    "4 Lobes",
+    "Hard Gates",
+    "Market Score",
+    "Evict & Fork",
+    "Meta-Lobe"
+  ],
+  "caption": "tests pick the winner — no LLM-as-judge",
+  "fps": 20,
+  "duration": 7
+}

@@ -1,0 +1,9 @@
+{
+  "name": "intake-floor-essentials",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "score": "node eval/score.mjs",
+    "guard": "node eval/guard.mjs"
+  }
+}

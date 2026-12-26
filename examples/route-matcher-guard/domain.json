@@ -1,0 +1,24 @@
+{
+  "name": "route-matcher-guard",
+  "description": "Deterministic HTTP route specificity, method normalization, and priority dispatch matcher (Python, zero external deps)",
+  "target_files": [
+    "router.py"
+  ],
+  "frozen_manifest": "FROZEN.sha256",
+  "test_cmd": [
+    "python3",
+    "-m",
+    "unittest",
+    "test_router.py"
+  ],
+  "guard_cmd": [
+    "python3",
+    "eval/guard.py"
+  ],
+  "score_cmd": [
+    "python3",
+    "eval/score.py"
+  ],
+  "score_regex": "^routing_loss\\s+([0-9]+(?:\\.[0-9]+)?)$",
+  "metric_name": "routing_loss"
+}

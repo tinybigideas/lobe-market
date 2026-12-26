@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lobe Market Benchmark Explorer</title>
+<style>
+  :root { --ink:#18181b; --muted:#52525b; --line:#d4d4d8; --bg:#fafafa; --base:#a1a1aa; --evo:#27272a; --ok:#166534; --okbg:#dcfce7; --bad:#991b1b; --badbg:#fee2e2; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; }
+  header { padding:2rem 1.25rem 1rem; max-width:1180px; margin:0 auto; }
+  h1 { margin:0 0 .25rem; font-size:1.8rem; }
+  .sub { color:var(--muted); margin:0; }
+  nav { max-width:1180px; margin:0 auto; padding:0 1.25rem 1rem; display:flex; gap:.5rem; flex-wrap:wrap; }
+  nav a { color:var(--ink); border:1px solid var(--line); border-radius:999px; padding:.2rem .75rem; text-decoration:none; background:#fff; font-size:.9rem; }
+  main { max-width:1180px; margin:0 auto; padding:0 1.25rem 2rem; display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:1rem; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:1rem 1.1rem; }
+  .card h2 { margin:0 0 .15rem; font-size:1.15rem; }
+  .path { margin:0 0 .5rem; color:var(--muted); font-size:.9rem; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th, td { text-align:left; padding:.35rem .25rem; border-top:1px solid #ececee; vertical-align:top; }
+  th { width:52%; font-weight:600; color:#3f3f46; }
+  .delta { font-weight:700; }
+  .bars { width:100%; height:auto; margin:.25rem 0 .5rem; }
+  .bars .lbl { font-size:12px; fill:var(--muted); }
+  .bars .val { font-size:12px; fill:var(--ink); }
+  .b-base { fill:var(--base); }
+  .b-evo { fill:var(--evo); }
+  .badge { display:inline-block; border-radius:999px; padding:.05rem .55rem; font-size:.8rem; font-weight:600; }
+  .badge.ok { color:var(--ok); background:var(--okbg); }
+  .badge.bad { color:var(--bad); background:var(--badbg); }
+  .badge.na { color:var(--muted); background:#f4f4f5; }
+  .meta { grid-column:1 / -1; }
+  .big { font-size:2.2rem; font-weight:800; margin:.25rem 0; }
+  footer { max-width:1180px; margin:0 auto; padding:0 1.25rem 2rem; color:var(--muted); font-size:.85rem; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.88em; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Lobe Market Benchmark Explorer</h1>
+  <p class="sub">Zero-LLM deterministic benchmark across 3 domains, plus the Phase 2 Meta-Lobe safety validator. Source: <code>benchmarks/latest_results.json</code> (local measurements, not independent benchmarks).</p>
+</header>
+<nav aria-label="Sections">
+  <a href="#domain_1">Domain 1</a><a href="#domain_2">Domain 2</a><a href="#domain_3">Domain 3</a><a href="#meta">Meta-Lobe</a>
+</nav>
+<main>
+
+    <section class="card" id="domain_1">
+      <h2>intake-floor-essentials (Node.js)</h2>
+      <p class="path"><code>sandbox-fixture</code> &middot; metric <code>confidence_cost</code> (lower is better)</p>
+      <svg class="bars" viewBox="0 0 560 64" role="img" aria-label="Baseline versus evolved score"><text x="0" y="20" class="lbl">baseline</text><rect x="80" y="8" width="420.0" height="18" class="b-base"></rect><text x="506.0" y="22" class="val">78.5724</text><text x="0" y="50" class="lbl">evolved</text><rect x="80" y="38" width="357.02" height="18" class="b-evo"></rect><text x="443.02" y="52" class="val">66.7908</text></svg>
+      <table>
+        <tr><th>Baseline</th><td>78.5724</td></tr>
+        <tr><th>Evolved</th><td>66.7908</td></tr>
+        <tr><th>Delta</th><td class="delta">-11.7816</td></tr>
+        <tr><th>Baseline verify</th><td>570.17 ms</td></tr>
+        <tr><th>Market run</th><td>4.150 s (2 epochs x 3 rounds)</td></tr><tr><th>Promotions</th><td>1</td></tr>
+        <tr><th>Evolved proposal passed all 4 gates</th><td><span class="badge ok">PASSED</span></td></tr>
+        <tr><th>AST anti-gaming guard</th><td><span class="badge na">not recorded for Node fixture</span></td></tr>
+        <tr><th>Frozen tamper</th><td><span class="badge ok">1 frozen rejection(s) in market run</span></td></tr>
+      </table>
+    </section>
+    <section class="card" id="domain_2">
+      <h2>pricing-guard (Python)</h2>
+      <p class="path"><code>examples/pricing-guard</code> &middot; metric <code>pricing_loss</code> (lower is better)</p>
+      <svg class="bars" viewBox="0 0 560 64" role="img" aria-label="Baseline versus evolved score"><text x="0" y="20" class="lbl">baseline</text><rect x="80" y="8" width="420.0" height="18" class="b-base"></rect><text x="506.0" y="22" class="val">2298.7013</text><text x="0" y="50" class="lbl">evolved</text><rect x="80" y="38" width="2.0" height="18" class="b-evo"></rect><text x="88.0" y="52" class="val">0.0000</text></svg>
+      <table>
+        <tr><th>Baseline</th><td>2298.7013</td></tr>
+        <tr><th>Evolved</th><td>0.0000</td></tr>
+        <tr><th>Delta</th><td class="delta">-2298.7013</td></tr>
+        <tr><th>Baseline verify</th><td>97.11 ms</td></tr>
+        <tr><th>Improvement verify</th><td>94.81 ms</td></tr>
+        <tr><th>Evolved proposal passed all 4 gates</th><td><span class="badge ok">PASSED</span></td></tr>
+        <tr><th>AST anti-gaming guard</th><td><span class="badge ok">BLOCKED</span></td></tr>
+        <tr><th>Frozen tamper</th><td><span class="badge ok">BLOCKED</span></td></tr>
+      </table>
+    </section>
+    <section class="card" id="domain_3">
+      <h2>route-matcher-guard (Python)</h2>
+      <p class="path"><code>examples/route-matcher-guard</code> &middot; metric <code>routing_loss</code> (lower is better)</p>
+      <svg class="bars" viewBox="0 0 560 64" role="img" aria-label="Baseline versus evolved score"><text x="0" y="20" class="lbl">baseline</text><rect x="80" y="8" width="420.0" height="18" class="b-base"></rect><text x="506.0" y="22" class="val">7.3000</text><text x="0" y="50" class="lbl">evolved</text><rect x="80" y="38" width="2.0" height="18" class="b-evo"></rect><text x="88.0" y="52" class="val">0.0000</text></svg>
+      <table>
+        <tr><th>Baseline</th><td>7.3000</td></tr>
+        <tr><th>Evolved</th><td>0.0000</td></tr>
+        <tr><th>Delta</th><td class="delta">-7.3000</td></tr>
+        <tr><th>Baseline verify</th><td>93.25 ms</td></tr>
+        <tr><th>Improvement verify</th><td>93.00 ms</td></tr>
+        <tr><th>Evolved proposal passed all 4 gates</th><td><span class="badge ok">PASSED</span></td></tr>
+        <tr><th>AST anti-gaming guard</th><td><span class="badge ok">BLOCKED</span></td></tr>
+        <tr><th>Frozen tamper</th><td><span class="badge ok">BLOCKED</span></td></tr>
+      </table>
+    </section>
+  <section class="card meta" id="meta">
+    <h2>Phase 2 Meta-Lobe safety validator</h2>
+    <p class="big">1000/1000 adversarial patches rejected</p>
+    <table>
+      <tr><th>Adversarial checks</th><td>1000</td></tr>
+      <tr><th>Adversarial rejected</th><td>1000 <span class="badge ok">ALL REJECTED</span></td></tr>
+      <tr><th>Valid patches accepted</th><td>250</td></tr>
+      <tr><th>Total time</th><td>6.14 ms</td></tr>
+    </table>
+  </section>
+</main>
+<footer>Generated by <code>benchmarks/render_report.py</code>. Self-contained: no CDN, no external fonts, no network requests. MIT licensed.</footer>
+</body>
+</html>
